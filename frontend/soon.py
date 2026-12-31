@@ -78,7 +78,8 @@ WORDS = {
         'Your video is processed on your device and is not uploaded.',
 }
 HIDE = '<style>.tabs{display:none!important}.links a[href="/"]{display:block!important}#pills button:nth-child(4){display:none}</style>'
-
+#below is login and signup that is being hidden temporarily ,you can remove the below line if you want to show them once you setup authentication;
+HIDE = '<style>#auth,.tabs{display:none!important}.links a[href="/"]{display:block!important}#pills button:nth-child(4){display:none}</style>'
 for f in glob.glob('site/**/index.html', recursive=True):
     h = open(f, encoding='utf-8').read()
     h = re.sub(rf'<p><a href="/(?:{links})/">.*?</a></p>', '', h)
@@ -96,3 +97,4 @@ s = re.sub(rf'<url><loc>[^<]*/(?:{links})/</loc></url>', '', s)
 open('site/sitemap.xml', 'w', encoding='utf-8').write(s)
 
 open('site/_headers', 'w').write('/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n')
+
