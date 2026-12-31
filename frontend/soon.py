@@ -58,6 +58,9 @@
 
 
 # Hides transcripts until the backend is live. Remove 'soon.py' from run.py to bring them back.
+# 
+
+# Hides transcripts until the backend is live. Remove 'soon.py' from run.py to bring them back.
 import glob, os, re, shutil
 
 PAGES = ['audio-for-transcription', 'guides/transcribe-lecture-video']
@@ -74,7 +77,7 @@ WORDS = {
     'Conversion happens on your device. Only if you press "Get transcript" is that audio sent to our server.':
         'Your video is processed on your device and is not uploaded.',
 }
-HIDE = '<style>#auth,.tabs{display:none!important}.links a[href="/"]{display:block!important}#pills button:nth-child(4){display:none}</style>'
+HIDE = '<style>.tabs{display:none!important}.links a[href="/"]{display:block!important}#pills button:nth-child(4){display:none}</style>'
 
 for f in glob.glob('site/**/index.html', recursive=True):
     h = open(f, encoding='utf-8').read()
