@@ -13,7 +13,7 @@ dialog input,dialog button{display:block;width:100%;margin:8px 0;padding:11px;fo
 def cards(title, items):
     return f'<h2>{title}</h2><div class="grid">' + ''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in items) + '</div>'
 SECTIONS = cards('How it works', [('1. Choose a video', 'Select a file or drop it on the box.'), ('2. Pick a format', 'MP3, M4A, WAV or transcription-ready audio.'), ('3. Download', 'Convert and save your audio.')]) + \
-    cards('Why use SoundLift', [('Free to use', 'No payment and no account needed.'), ('Private conversion', 'Your video is converted on your own device.'), ('Built for lectures', 'Split long recordings into smaller parts.')])
+    cards('Why use ClipToAudio', [('Free to use', 'No payment and no account needed.'), ('Private conversion', 'Your video is converted on your own device.'), ('Built for lectures', 'Split long recordings into smaller parts.')])
 ACCOUNT = '<h2>Accounts</h2><p>Accounts are optional. If you create one, Google Firebase Authentication processes your email address and sign-in details. To delete your account, contact us.</p>'
 
 UI = """<style>
@@ -57,7 +57,7 @@ def seo(h):
     site = '/'.join(url.split('/')[:3])
     slug = url[len(site):].strip('/')
     title = TITLES.get(slug) or re.search(r'<title>(.*?)</title>', h)[1].split(' | ')[0]
-    full = title + ' | SoundLift'
+    full = title + ' | ClipToAudio'
     h = re.sub(r'<title>.*?</title>', lambda m: f'<title>{full}</title>', h)
     h = re.sub(r'(property="og:title" content=")[^"]*', lambda m: m[1] + full, h)
     crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': site + '/'}]
@@ -65,9 +65,9 @@ def seo(h):
         crumbs.append({'@type': 'ListItem', 'position': 2, 'name': title, 'item': url})
     data = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': crumbs}]
     if not slug:
-        data.append({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'SoundLift', 'url': url})
+        data.append({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'ClipToAudio', 'url': url})
     extra = (f'<script type="application/ld+json">{json.dumps(data)}</script><meta name="theme-color" content="#1d1a5e">'
-             '<meta name="twitter:card" content="summary"><meta property="og:site_name" content="SoundLift">'
+             '<meta name="twitter:card" content="summary"><meta property="og:site_name" content="ClipToAudio">'
              '<link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>')
     h = h.replace('<title>', extra + '<title>', 1)
     h = re.sub(r'(<a class="logo".*?</a>)(.*?)<div id="auth">', lambda m: f'{m[1]}<nav class="links" aria-label="Main">{m[2]}</nav><div id="auth">', h, flags=re.S)

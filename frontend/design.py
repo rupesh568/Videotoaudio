@@ -1,5 +1,3 @@
-
-
 # Run last: new look, header, footer and extra pages
 import glob, os, re
 src = open('build.py', encoding='utf-8').read()
@@ -45,13 +43,31 @@ NEW = {
 }
 wave = '<div class="wave" aria-hidden="true">' + ''.join(f'<i style="height:{h}px"></i>' for h in [10,22,38,18,46,30,14,40,48,26,12,34,44,20,36,16,8]) + '</div>'
 base = open('site/about/index.html', encoding='utf-8').read()
-# Use your own text from content/<page>.html when that file exists
+# Your own text: content/about.html or content/about/index.html, plain text or HTML
+import html
 for slug, (title, body) in list(NEW.items()):
-    file = f'content/{slug}.html'
-    if os.path.exists(file):
-        text = open(file, encoding='utf-8-sig').read().strip()
-        if text:
-            NEW[slug] = (title, text)
+    for file in [f'content/{slug}.html', f'content/{slug}/index.html']:
+        if not os.path.isfile(file):
+            continue
+        text = open(file, encoding='utf-8-sig', errors='replace').read().strip()
+        found = re.search(r'<(?:main|body)[^>]*>(.*?)</(?:main|body)>', text, re.S)
+        if found:
+            text = re.sub(r'<h1.*?</h1>', '', found[1], flags=re.S).strip()
+        if not text:
+            continue
+        if not text.startswith('<'):
+            parts = []
+            for block in re.split(r'\n\s*\n', text):
+                block = html.escape(block.strip())
+                if block.startswith('## '):
+                    head, _, rest = block.partition('\n')
+                    parts.append(f'<h2>{head[3:]}</h2>')
+                    block = rest
+                if block:
+                    parts.append('<p>' + block.replace('\n', '<br>') + '</p>')
+            text = ''.join(parts)
+        NEW[slug] = (title, text)
+        break
 
 for slug, (title, body) in NEW.items():
     h = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', base)
@@ -65,7 +81,7 @@ urls = []
 for path in glob.glob('site/**/index.html', recursive=True):
     h = open(path, encoding='utf-8').read()
     h = re.sub(r'<style>.*?</style>', lambda m: FONT + f'<style>{CSS}</style>', h, flags=re.S)
-    h = re.sub(r'<nav>.*?</nav>', lambda m: f'<header><a class="logo" href="/">SoundLift</a>{links(NAV)}</header>', h, flags=re.S)
+    h = re.sub(r'<nav>.*?</nav>', lambda m: f'<header><a class="logo" href="/">ClipToAudio</a>{links(NAV)}</header>', h, flags=re.S)
     h = re.sub(r'<main><h1>(.*?)</h1>', lambda m: f'<div class="hero"><h1>{m[1]}</h1>{wave}</div><main>', h, flags=re.S)
     h = re.sub(r'<footer>.*?</footer>', lambda m: f'<footer>{links(FOOT)}</footer>', h, flags=re.S)
     open(path, 'w', encoding='utf-8').write(h)
@@ -82,4 +98,3 @@ for path in glob.glob('site/**/index.html', recursive=True):
     urls.append(re.search(r'rel="canonical" href="(.*?)"', h)[1])
 open('site/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{u}</loc></url>' for u in urls) + '</urlset>')
 print('Design done:', len(urls), 'pages')
-

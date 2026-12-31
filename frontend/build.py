@@ -1,6 +1,6 @@
 import os
-SITE="https://YOURDOMAIN.com"   # change, then run: python build.py
-EMAIL="you@YOURDOMAIN.com"
+SITE="https://cliptoaudio.xyz"  # change, then run: python build.py
+EMAIL="hello@cliptoaudio.xyz"
 CSS="""
 :root{color-scheme:light;--bg:#f3f6f8;--card:#fff;--ink:#14232e;--mute:#526572;--acc:#0b6e69;--on:#fff;--line:#cbd7de}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1a22;--card:#172631;--ink:#e8f0f4;--mute:#a4b7c2;--acc:#55d0c4;--on:#06231f;--line:#2e4554}}
