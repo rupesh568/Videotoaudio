@@ -1,5 +1,5 @@
 import glob, os, shutil, subprocess, sys, urllib.request
-for script in ['build.py', 'extras.py', 'seo.py', 'design.py', 'pro.py', 'polish.py']:
+for script in ['build.py', 'extras.py', 'seo.py', 'design.py', 'pro.py', 'polish.py','soon.py']:
     subprocess.run([sys.executable, script], check=True)
 
 # These two small files must come from your own site, so download them once

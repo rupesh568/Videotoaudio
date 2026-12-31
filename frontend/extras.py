@@ -1,6 +1,6 @@
 # Run after build.py: adds AI transcripts and corrects the privacy wording
 import glob, shutil
-API = "http://localhost:8000"   # e.g. "http://localhost:8000" or your Cloud Run URL. Empty = AI off.
+API = ""   # e.g. "http://localhost:8000" or your Cloud Run URL. Empty = AI off.
 shutil.copy('transcribe.js', 'site/transcribe.js')
 for f in glob.glob('site/**/index.html', recursive=True):
     h = open(f).read()
