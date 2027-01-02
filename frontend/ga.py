@@ -1,5 +1,5 @@
 import glob
-ID = "G-RXBDDHJF86"
+ID = "GTM-5X74NG59"
 TAG = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={ID}"></script><script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}
 gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',
