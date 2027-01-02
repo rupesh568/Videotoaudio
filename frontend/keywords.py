@@ -11,7 +11,7 @@ def meta(h, title, desc):
     return re.sub(r'((?:name="description"|property="og:title"|property="og:description") content=")[^"]*',
                   lambda m: m[1] + (title if 'og:title' in m[1] else desc), h)
 
-HOW = '''<p>To convert a video to audio, open the <a href="/">ClipToAudio converter</a>, choose your video, pick MP3, press Convert and download the file. It is free, needs no account, and your video is not uploaded for conversion.</p>
+HOW = '''<p>To convert a video to audio, open the <a href="/">ClipToHertz converter</a>, choose your video, pick MP3, press Convert and download the file. It is free, needs no account, and your video is not uploaded for conversion.</p>
 <h2>Convert video to audio online</h2>
 <ol><li>Open the converter on your phone or computer.</li><li>Tap the upload box and choose a video.</li><li>Pick MP3, M4A or WAV.</li><li>Press Convert and keep the page open.</li><li>Play the result, then tap Download.</li></ol>
 <h2>Convert video to audio on iPhone</h2>
@@ -28,7 +28,7 @@ HOW = '''<p>To convert a video to audio, open the <a href="/">ClipToAudio conver
 <p>Use videos you made or have permission to convert.</p>'''
 
 IPHONE = '''<p>You can turn an iPhone video into audio in your browser or with Apple's Shortcuts app.</p>
-<h2>Method 1: ClipToAudio in Safari</h2>
+<h2>Method 1: ClipToHertz in Safari</h2>
 <ol><li>Open <a href="/">the converter</a> and tap the upload box.</li><li>Choose Photo Library for a camera video, or Choose File for one saved in Files.</li><li>Pick MP3 or M4A and press Convert. Stay on the page.</li><li>Tap Download, then look in the Files app under Downloads.</li></ol>
 <h2>Method 2: the Shortcuts app</h2>
 <ol><li>Open Shortcuts and create a new shortcut.</li><li>Add the Select Photos action and limit it to videos.</li><li>Add Encode Media and turn on Audio Only.</li><li>Add Save File, then run the shortcut.</li></ol>
@@ -60,7 +60,7 @@ h = re.sub(r'<h1>.*?</h1>', '<h1>How to Convert Video to Audio on iPhone</h1>', 
 write(p, re.sub(r'<main>.*?</main>', lambda m: f'<main>{IPHONE}</main>', h, flags=re.S))
 
 # Home page and guide list
-h = meta(read('site/index.html'), 'ClipToAudio: Free Video to Audio Converter Online',
+h = meta(read('site/index.html'), 'ClipToHertz: Free Video to Audio Converter Online',
          'Convert video to audio online for free. Save MP3, M4A or WAV in your browser with no signup, watermark or video upload.')
 write('site/index.html', h.replace('<h2>Why use ', f'<p><a href="/{slug}/">Read: how to convert video to audio on any device</a></p><h2>Why use ', 1))
 p = 'site/guides/index.html'
@@ -70,7 +70,7 @@ if url not in s:
     write('site/sitemap.xml', s.replace('</urlset>', f'<url><loc>{url}</loc></url></urlset>'))
 # Intro line Google can use as the search snippet
 h = read('site/index.html')
-intro = '<p>ClipToAudio is a free online video to audio converter. Turn MP4, MOV and other videos into MP3, M4A or WAV on your phone or computer, without signup or watermark.</p>'
+intro = '<p>ClipToHertz is a free online video to audio converter. Turn MP4, MOV and other videos into MP3, M4A or WAV on your phone or computer, without signup or watermark.</p>'
 write('site/index.html', h.replace('<h2>Our free tools</h2>', intro + '<h2>Our free tools</h2>', 1))
 
 # A real icon file, which search engines can fetch

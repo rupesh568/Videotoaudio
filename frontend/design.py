@@ -81,7 +81,7 @@ urls = []
 for path in glob.glob('site/**/index.html', recursive=True):
     h = open(path, encoding='utf-8').read()
     h = re.sub(r'<style>.*?</style>', lambda m: FONT + f'<style>{CSS}</style>', h, flags=re.S)
-    h = re.sub(r'<nav>.*?</nav>', lambda m: f'<header><a class="logo" href="/">ClipToAudio</a>{links(NAV)}</header>', h, flags=re.S)
+    h = re.sub(r'<nav>.*?</nav>', lambda m: f'<header><a class="logo" href="/">ClipToHertz</a>{links(NAV)}</header>', h, flags=re.S)
     h = re.sub(r'<main><h1>(.*?)</h1>', lambda m: f'<div class="hero"><h1>{m[1]}</h1>{wave}</div><main>', h, flags=re.S)
     h = re.sub(r'<footer>.*?</footer>', lambda m: f'<footer>{links(FOOT)}</footer>', h, flags=re.S)
     open(path, 'w', encoding='utf-8').write(h)
